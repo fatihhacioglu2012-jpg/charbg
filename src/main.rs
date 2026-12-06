@@ -8,6 +8,7 @@ use std::time::Instant;
 use windows::core::PCWSTR;
 use windows::Win32::Foundation::{BOOL, FALSE, HWND, LPARAM, TRUE, WPARAM};
 use windows::Win32::UI::WindowsAndMessaging::*;
+use windows::Win32::UI::Input::KeyboardAndMouse::*;
 
 // ===== SABİTLER =====
 const CW: usize = 8;
@@ -148,7 +149,7 @@ impl Matrix {
             let y = -((seed%200) as f32); let mut chars = Vec::with_capacity(30);
             for _ in 0..30 { seed ^= seed<<13; seed ^= seed>>7; seed ^= seed<<17;
                 let ch = match (seed%4) as u8 { 0 => (b'0'+(seed%10) as u8) as char, 1 => (b'A'+(seed%26) as u8) as char,
-                    2 => b"!@#$%&*+-=<>"[((seed%12) as usize)] as char, _ => (b'a'+(seed%26) as u8) as char };
+                    2 => b"!@#$%&*+-=<>"[(seed%12) as usize] as char, _ => (b'a'+(seed%26) as u8) as char };
                 chars.push(ch); } cols.push((y,speed,chars)); } Self { cols } }
 }
 impl Scene for Matrix {
