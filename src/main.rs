@@ -5,7 +5,7 @@ use std::path::Path;
 use std::sync::mpsc::{channel, Sender, TryRecvError};
 use std::time::Instant;
 
-use windows::core::PCWSTR;
+use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::{BOOL, FALSE, HWND, LPARAM, TRUE, WPARAM};
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::Win32::UI::Input::KeyboardAndMouse::*;
