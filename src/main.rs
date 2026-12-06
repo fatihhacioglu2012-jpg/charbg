@@ -1,5 +1,5 @@
 use font8x8::{UnicodeFonts, BASIC_FONTS, BLOCK_FONTS, BOX_FONTS, LATIN_FONTS};
-use minifb::{Key, KeyRepeat, Window, WindowOptions};
+use minifb::{Key, Window, WindowOptions};
 use serde::Deserialize;
 use std::path::Path;
 use std::sync::mpsc::{channel, Sender, TryRecvError};
